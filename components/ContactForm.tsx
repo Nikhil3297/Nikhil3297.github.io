@@ -15,14 +15,14 @@ const validators: Record<keyof Fields, (value: string) => boolean> = {
   name: (v) => v.trim().length >= 2,
   email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
   subject: (v) => v.trim().length >= 2,
-  message: (v) => v.trim().length >= 10,
+  message: () => true, // no minimum length
 };
 
 const errorText: Record<keyof Fields, string> = {
   name: "Please enter your name.",
   email: "Please enter a valid e-mail.",
   subject: "Please add a subject.",
-  message: "Message should be at least 10 characters.",
+  message: "",
 };
 
 // No backend needed: on submit this opens the visitor's email app with the message pre-filled.
