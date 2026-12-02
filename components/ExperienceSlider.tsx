@@ -21,7 +21,7 @@ const initialsOf = (name: string) =>
 // One slide per job, laid out like the demo's testimonial slider.
 const ExperienceSlider = () => (
   <Swiper navigation pagination={{ clickable: true }} modules={[Navigation, Pagination]} autoHeight>
-    {experience.map(({ company, role, period, points }) => (
+    {experience.map(({ company, role, points }) => (
       <SwiperSlide key={company}>
         <div className="flex flex-col items-center md:flex-row gap-x-8 gap-y-8 px-12 md:px-16 pt-4 pb-14">
           <div className="w-full max-w-75 flex flex-col items-center relative mx-auto xl:mx-0">
@@ -31,7 +31,6 @@ const ExperienceSlider = () => (
               </div>
               <div className="text-lg font-semibold">{company}</div>
               <div className="text-[12px] uppercase tracking-widest text-muted">{role}</div>
-              <div className="mt-1 text-sm font-semibold text-accent-dark">{period}</div>
             </div>
           </div>
 
