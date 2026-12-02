@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { BsArrowRight } from "react-icons/bs";
-import { Pagination } from "swiper/modules";
+import { BsArrowLeft, BsArrowRight } from "react-icons/bs";
+import { Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 import { work, type Project } from "@/lib/data";
@@ -91,18 +91,39 @@ const NextProjectCard = () => (
   </a>
 );
 
+const arrowClass =
+  "w-11 h-11 rounded-full border border-line bg-white text-primary flex items-center justify-center text-lg shadow-[0_8px_30px_rgb(19_20_36/0.08)] hover:bg-accent hover:border-accent transition-all duration-300 disabled:opacity-30 disabled:pointer-events-none cursor-pointer";
+
 const WorkSlider = () => (
-  <Swiper spaceBetween={10} pagination={{ clickable: true }} modules={[Pagination]} className="h-75 sm:h-130">
-    {slides.map((slideTiles, slideI) => (
-      <SwiperSlide key={slideI}>
-        <div className="grid grid-cols-2 grid-rows-2 gap-4">
-          {slideTiles.map((tile) =>
-            tile === "cta" ? <NextProjectCard key="cta" /> : <ProjectCard key={tile.domain} {...tile} />,
-          )}
-        </div>
-      </SwiperSlide>
-    ))}
-  </Swiper>
+  <div>
+    <Swiper
+      spaceBetween={10}
+      modules={[Navigation, Pagination]}
+      navigation={{ prevEl: ".work-prev", nextEl: ".work-next" }}
+      pagination={{ el: ".work-pagination", clickable: true }}
+    >
+      {slides.map((slideTiles, slideI) => (
+        <SwiperSlide key={slideI}>
+          <div className="grid grid-cols-2 grid-rows-2 gap-4">
+            {slideTiles.map((tile) =>
+              tile === "cta" ? <NextProjectCard key="cta" /> : <ProjectCard key={tile.domain} {...tile} />,
+            )}
+          </div>
+        </SwiperSlide>
+      ))}
+    </Swiper>
+
+    {/* Arrows and dots below the slider */}
+    <div className="mt-6 flex items-center justify-center gap-5">
+      <button type="button" className={`work-prev ${arrowClass}`} aria-label="Previous projects">
+        <BsArrowLeft aria-hidden />
+      </button>
+      <div className="work-pagination flex! items-center justify-center gap-1 w-auto!" />
+      <button type="button" className={`work-next ${arrowClass}`} aria-label="Next projects">
+        <BsArrowRight aria-hidden />
+      </button>
+    </div>
+  </div>
 );
 
 export default WorkSlider;
