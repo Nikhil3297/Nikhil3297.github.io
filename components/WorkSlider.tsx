@@ -6,6 +6,7 @@ import { Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 import { work, type Project } from "@/lib/data";
+import { sliderArrowClass } from "@/lib/ui";
 
 import "swiper/css";
 import "swiper/css/pagination";
@@ -91,8 +92,7 @@ const NextProjectCard = () => (
   </a>
 );
 
-const arrowClass =
-  "w-11 h-11 rounded-full border border-line bg-white text-primary flex items-center justify-center text-lg shadow-[0_8px_30px_rgb(19_20_36/0.08)] hover:bg-accent hover:border-accent transition-all duration-300 disabled:opacity-30 disabled:pointer-events-none cursor-pointer";
+const arrowClass = sliderArrowClass;
 
 const Tile = ({ tile }: { tile: Project | "cta" }) =>
   tile === "cta" ? <NextProjectCard /> : <ProjectCard {...tile} />;
