@@ -10,7 +10,7 @@ const Avatar = () => {
   if (site.avatar) {
     return (
       <Image
-        src={site.avatar}
+        src={`${process.env.NEXT_PUBLIC_BASE_PATH}${site.avatar}`}
         alt={site.name}
         width={1000}
         height={1116}

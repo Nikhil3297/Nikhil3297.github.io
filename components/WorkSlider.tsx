@@ -48,7 +48,7 @@ const ProjectCard = (project: Project) => (
   >
     {project.image ? (
       <Image
-        src={project.image}
+        src={`${process.env.NEXT_PUBLIC_BASE_PATH}${project.image}`}
         alt={`${project.title} website`}
         fill
         sizes="(min-width: 1200px) 380px, 50vw"
