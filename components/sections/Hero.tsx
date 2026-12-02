@@ -12,7 +12,12 @@ import { fadeIn, reveal } from "@/variants";
 const Hero = () => (
   <Section id="home">
     <div className="w-full min-h-screen flex">
-      <div className="relative z-10 text-center flex flex-col justify-center pt-44 xl:pt-40 xl:pb-16 xl:text-left container mx-auto">
+      <div className="relative z-10 text-center flex flex-col justify-center pt-24 sm:pt-32 xl:pt-40 xl:pb-16 xl:text-left container mx-auto">
+        {/* Below xl (phones and tablets) the avatar sits above the heading. */}
+        <motion.div variants={fadeIn("down", 0.1)} {...reveal} className="xl:hidden relative mx-auto mb-8 w-full max-w-xs sm:max-w-sm h-72 sm:h-96">
+          <Avatar />
+        </motion.div>
+
         <motion.h1 variants={fadeIn("down", 0.2)} {...reveal} className="h1">
           {home.title.lead} <br /> {home.title.mid} <span className="highlight">{home.title.accent}</span>
         </motion.h1>
@@ -25,10 +30,6 @@ const Hero = () => (
           <ProjectsBtn />
         </motion.div>
 
-        {/* Below xl the avatar sits under the text, resting on the bottom edge of the section. */}
-        <motion.div variants={fadeIn("up", 0.5)} {...reveal} className="xl:hidden relative mx-auto mt-10 w-full max-w-sm h-90 sm:h-110">
-          <Avatar />
-        </motion.div>
       </div>
     </div>
 

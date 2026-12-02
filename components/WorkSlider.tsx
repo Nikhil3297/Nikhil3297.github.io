@@ -94,36 +94,76 @@ const NextProjectCard = () => (
 const arrowClass =
   "w-11 h-11 rounded-full border border-line bg-white text-primary flex items-center justify-center text-lg shadow-[0_8px_30px_rgb(19_20_36/0.08)] hover:bg-accent hover:border-accent transition-all duration-300 disabled:opacity-30 disabled:pointer-events-none cursor-pointer";
 
-const WorkSlider = () => (
-  <div>
+const Tile = ({ tile }: { tile: Project | "cta" }) =>
+  tile === "cta" ? <NextProjectCard /> : <ProjectCard {...tile} />;
+
+// Desktop (xl and up): 4 projects per slide in a 2x2 grid, arrows either side of the dots.
+const DesktopSlider = () => (
+  <div className="hidden xl:block">
     <Swiper
       spaceBetween={48}
       modules={[Navigation, Pagination]}
-      navigation={{ prevEl: ".work-prev", nextEl: ".work-next" }}
-      pagination={{ el: ".work-pagination", clickable: true }}
+      navigation={{ prevEl: ".work-prev-d", nextEl: ".work-next-d" }}
+      pagination={{ el: ".work-pagination-d", clickable: true }}
     >
       {slides.map((slideTiles, slideI) => (
         <SwiperSlide key={slideI}>
           <div className="grid grid-cols-2 grid-rows-2 gap-4">
-            {slideTiles.map((tile) =>
-              tile === "cta" ? <NextProjectCard key="cta" /> : <ProjectCard key={tile.domain} {...tile} />,
-            )}
+            {slideTiles.map((tile) => (
+              <Tile key={tile === "cta" ? "cta" : tile.domain} tile={tile} />
+            ))}
           </div>
         </SwiperSlide>
       ))}
     </Swiper>
 
-    {/* Arrows and dots below the slider */}
     <div className="mt-6 flex items-center justify-center gap-5">
-      <button type="button" className={`work-prev ${arrowClass}`} aria-label="Previous projects">
+      <button type="button" className={`work-prev-d ${arrowClass}`} aria-label="Previous projects">
         <BsArrowLeft aria-hidden />
       </button>
-      <div className="work-pagination flex! items-center justify-center gap-1 w-auto!" />
-      <button type="button" className={`work-next ${arrowClass}`} aria-label="Next projects">
+      <div className="work-pagination-d flex! items-center justify-center gap-1 w-auto!" />
+      <button type="button" className={`work-next-d ${arrowClass}`} aria-label="Next projects">
         <BsArrowRight aria-hidden />
       </button>
     </div>
   </div>
+);
+
+// Phones and tablets: 1 project at a time, arrows either side of the dots (same as desktop).
+const MobileSlider = () => (
+  <div className="xl:hidden">
+    <Swiper
+      spaceBetween={40}
+      slidesPerView={1}
+      modules={[Navigation, Pagination]}
+      navigation={{ prevEl: ".work-prev-m", nextEl: ".work-next-m" }}
+      pagination={{ el: ".work-pagination-m", clickable: true }}
+      className="pb-2!"
+    >
+      {tiles.map((tile) => (
+        <SwiperSlide key={tile === "cta" ? "cta" : tile.domain} className="flex! flex-col">
+          <Tile tile={tile} />
+        </SwiperSlide>
+      ))}
+    </Swiper>
+
+    <div className="mt-6 flex items-center justify-center gap-4">
+      <button type="button" className={`work-prev-m shrink-0 ${arrowClass}`} aria-label="Previous projects">
+        <BsArrowLeft aria-hidden />
+      </button>
+      <div className="work-pagination-m flex! flex-wrap items-center justify-center gap-1 w-auto!" />
+      <button type="button" className={`work-next-m shrink-0 ${arrowClass}`} aria-label="Next projects">
+        <BsArrowRight aria-hidden />
+      </button>
+    </div>
+  </div>
+);
+
+const WorkSlider = () => (
+  <>
+    <DesktopSlider />
+    <MobileSlider />
+  </>
 );
 
 export default WorkSlider;
