@@ -278,7 +278,7 @@ export const work = {
     { title: "Sharda Sales", domain: "sharda-sales.com", Icon: FaShip, colors: ["#f59e0b", "#78350f"], image: "/projects/sharda-sales.jpg" },
     { title: "Srijan Enterprises", domain: "srijanenterprises.in", Icon: FaBoxesStacked, colors: ["#2563eb", "#0f172a"], image: "/projects/srijanenterprises.jpg" },
     { title: "Realtevo", domain: "realtevo.in", Icon: FaChartLine, colors: ["#a16207", "#1c1917"], image: "/projects/realtevo.jpg" },
-    { title: "AK Enterprises", domain: "ak-enterprise.in", Icon: FaTruckFast, colors: ["#ca8a04", "#1c1917"] },
+    { title: "AK Enterprises", domain: "ak-enterprise.in", Icon: FaTruckFast, colors: ["#ca8a04", "#1c1917"], image: "/projects/ak-enterprise.jpg" },
     { title: "Shivalik Tradelink", domain: "shivaliktradelink.in", Icon: FaBoxesStacked, colors: ["#0284c7", "#082f49"], image: "/projects/shivaliktradelink.jpg" },
     { title: "Mira Consultants", domain: "miraconsultants.in", Icon: FaHandshake, colors: ["#7c3aed", "#2e1065"] },
     { title: "Antsra", domain: "antsra.com", Icon: FaChartLine, colors: ["#c026d3", "#3b0764"] },
