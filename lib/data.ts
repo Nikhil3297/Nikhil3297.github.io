@@ -12,7 +12,6 @@ import {
   FaFigma,
   FaGaugeHigh,
   FaGithub,
-  FaHandshake,
   FaGitAlt,
   FaHtml5,
   FaJs,
@@ -280,9 +279,6 @@ export const work = {
     { title: "Realtevo", domain: "realtevo.in", Icon: FaChartLine, colors: ["#a16207", "#1c1917"], image: "/projects/realtevo.jpg" },
     { title: "AK Enterprises", domain: "ak-enterprise.in", Icon: FaTruckFast, colors: ["#ca8a04", "#1c1917"], image: "/projects/ak-enterprise.jpg" },
     { title: "Shivalik Tradelink", domain: "shivaliktradelink.in", Icon: FaBoxesStacked, colors: ["#0284c7", "#082f49"], image: "/projects/shivaliktradelink.jpg" },
-    { title: "Mira Consultants", domain: "miraconsultants.in", Icon: FaHandshake, colors: ["#7c3aed", "#2e1065"] },
-    { title: "Antsra", domain: "antsra.com", Icon: FaChartLine, colors: ["#c026d3", "#3b0764"] },
-    { title: "Golden Beaver Immigration", domain: "goldenbeaverimmigration.com", Icon: FaPassport, colors: ["#d97706", "#451a03"] },
   ] as Project[],
 };
 
