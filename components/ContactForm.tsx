@@ -25,11 +25,14 @@ const errorText: Record<keyof Fields, string> = {
   message: "",
 };
 
-// No backend needed: on submit this opens the visitor's email app with the message pre-filled.
+type Status = "idle" | "sending" | "sent" | "error";
+
+// Sends through Web3Forms (https://web3forms.com), which emails the message to you.
+// Until `site.web3formsKey` is set, it falls back to opening the visitor's email app.
 const ContactForm = () => {
   const [form, setForm] = useState<Fields>(EMPTY);
   const [submitted, setSubmitted] = useState(false);
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
 
   const errors = Object.fromEntries(
     (Object.keys(validators) as (keyof Fields)[]).map((key) => [key, submitted && !validators[key](form[key])]),
@@ -37,19 +40,46 @@ const ContactForm = () => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-    setSent(false);
+    if (status !== "sending") setStatus("idle");
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === "sending") return;
     setSubmitted(true);
 
     const isValid = (Object.keys(validators) as (keyof Fields)[]).every((key) => validators[key](form[key]));
     if (!isValid) return;
 
-    const body = `${form.message.trim()}\n\n— ${form.name.trim()} (${form.email.trim()})`;
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(form.subject.trim())}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    if (!site.web3formsKey) {
+      const body = `${form.message.trim()}\n\n— ${form.name.trim()} (${form.email.trim()})`;
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(form.subject.trim())}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+
+    setStatus("sending");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: site.web3formsKey,
+          subject: `Portfolio: ${form.subject.trim()}`,
+          from_name: form.name.trim(),
+          name: form.name.trim(),
+          email: form.email.trim(),
+          replyto: form.email.trim(),
+          message: form.message.trim() || "(no message)",
+        }),
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message);
+      setStatus("sent");
+      setForm(EMPTY);
+      setSubmitted(false);
+    } catch {
+      setStatus("error");
+    }
   };
 
   const fieldProps = (name: keyof Fields) => ({
@@ -98,7 +128,8 @@ const ContactForm = () => {
       <div className="flex flex-col sm:flex-row items-center gap-4">
         <button
           type="submit"
-          className="btn relative rounded-full bg-accent text-primary font-semibold w-42.5 px-8 transition-all duration-300 flex items-center justify-center overflow-hidden hover:bg-amber hover:shadow-[0_10px_30px_rgb(245_158_11/0.35)] group"
+          disabled={status === "sending"}
+          className="btn disabled:opacity-60 disabled:cursor-wait relative rounded-full bg-accent text-primary font-semibold w-42.5 px-8 transition-all duration-300 flex items-center justify-center overflow-hidden hover:bg-amber hover:shadow-[0_10px_30px_rgb(245_158_11/0.35)] group"
         >
           <span className="group-hover:-translate-y-[120%] group-hover:opacity-0 transition-all duration-500">
             Let&apos;s talk
@@ -109,8 +140,13 @@ const ContactForm = () => {
           />
         </button>
 
-        <p className="text-sm text-center sm:text-left" aria-live="polite">
-          {sent && "Opening your email app…"}
+        <p
+          className={`text-sm text-center sm:text-left ${status === "error" ? "text-red-600" : ""}`}
+          aria-live="polite"
+        >
+          {status === "sending" && "Sending…"}
+          {status === "sent" && "Thanks! Your message has been sent. I'll get back to you soon."}
+          {status === "error" && `Sorry, something went wrong. Please email me at ${site.email}.`}
         </p>
       </div>
     </motion.form>

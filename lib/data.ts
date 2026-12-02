@@ -60,6 +60,9 @@ export const site = {
   location: "Navi Mumbai, Maharashtra",
   // Hero portrait in /public (transparent PNG works best). Set to null to show the animated "NP" orb instead.
   avatar: "/avatar.png" as string | null,
+  // Web3Forms access key for the contact form (get one free at https://web3forms.com).
+  // It's safe to be public. Leave empty to fall back to opening the visitor's email app.
+  web3formsKey: "699ff129-4898-41cf-88da-ea2f2ffb525c",
 };
 
 export type Social = { name: string; href: string; Icon: IconType };
