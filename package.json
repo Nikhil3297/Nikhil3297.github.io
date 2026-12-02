@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "deploy": "next build && node -e \"require('fs').writeFileSync('out/.nojekyll','')\" && cd out && git init -q -b gh-pages && git add -A && git -c user.name=\"Nikhil Patil\" -c user.email=Nikhil3297@users.noreply.github.com commit -q -m Deploy && git push -f https://github.com/Nikhil3297/nikhil-portfolio.git gh-pages && cd .. && node -e \"require('fs').rmSync('out/.git',{recursive:true,force:true})\""
+    "deploy": "next build && node -e \"require('fs').writeFileSync('out/.nojekyll','')\" && cd out && git init -q -b gh-pages && git add -A && git -c user.name=\"Nikhil Patil\" -c user.email=Nikhil3297@users.noreply.github.com commit -q -m Deploy && git push -f https://github.com/Nikhil3297/Nikhil3297.github.io.git gh-pages && cd .. && node -e \"require('fs').rmSync('out/.git',{recursive:true,force:true})\""
   },
   "dependencies": {
     "framer-motion": "^12.43.0",

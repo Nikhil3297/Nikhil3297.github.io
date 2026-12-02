@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
-// GitHub Pages serves this repo at https://nikhil3297.github.io/nikhil-portfolio/
-// The base path is only applied to production builds, so `npm run dev` still works at localhost:3000/.
-const basePath = process.env.NODE_ENV === "production" ? "/nikhil-portfolio" : "";
+// GitHub Pages serves this repo at the root: https://nikhil3297.github.io/
+// Run `npm run deploy` to build and publish to the gh-pages branch.
+const basePath = "";
 
 const nextConfig: NextConfig = {
   output: "export",
