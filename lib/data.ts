@@ -290,13 +290,12 @@ export const work = {
 /* Experience                                                         */
 /* ------------------------------------------------------------------ */
 
-export type Job = { company: string; role: string; period: string; points: string[] };
+export type Job = { company: string; role: string; points: string[] };
 
 export const experience: Job[] = [
   {
     company: "Blueiris",
     role: "Web Developer",
-    period: "Sep 2024 - Mar 2026",
     points: [
       "Built and customized a Shopify store over 1 year: products, payments, shipping, apps and Liquid edits.",
       "Improved website speed, raising the PageSpeed score from 40 to 95+ on mobile and desktop.",
@@ -307,7 +306,6 @@ export const experience: Job[] = [
   {
     company: "Equitable IT Services",
     role: "WordPress Developer",
-    period: "May 2023 - Aug 2024",
     points: [
       "Customized themes and plugins for 10–20 client sites using child themes, hooks, ACF and custom post types.",
       "Sped up client sites with caching, WebP images, lazy loading, plugin cleanup and CDN setup.",
@@ -317,7 +315,6 @@ export const experience: Job[] = [
   {
     company: "Mumbai Web Design",
     role: "WordPress Developer",
-    period: "Dec 2021 - Apr 2023",
     points: [
       "Built and maintained 20+ responsive WordPress websites, including 4+ WooCommerce online stores.",
       "Integrated payment gateways, SMTP forms, WhatsApp, CRMs and shipping APIs; migrated sites between hosts.",
