@@ -2,7 +2,7 @@ import Socials from "@/components/Socials";
 import { site } from "@/lib/data";
 
 const Header = () => {
-  const [firstName, ...rest] = site.name.toLowerCase().split(" ");
+  const [firstName, ...rest] = site.name.split(" ");
 
   return (
     <header className="absolute z-30 w-full flex items-center px-16 xl:px-0 xl:h-22.5">
