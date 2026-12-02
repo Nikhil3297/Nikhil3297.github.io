@@ -97,7 +97,7 @@ const arrowClass =
 const WorkSlider = () => (
   <div>
     <Swiper
-      spaceBetween={10}
+      spaceBetween={48}
       modules={[Navigation, Pagination]}
       navigation={{ prevEl: ".work-prev", nextEl: ".work-next" }}
       pagination={{ el: ".work-pagination", clickable: true }}
