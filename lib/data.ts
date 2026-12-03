@@ -58,7 +58,7 @@ export const site = {
   phone: "+91 9930896118",
   location: "Navi Mumbai, Maharashtra",
   // Hero portrait in /public (transparent PNG works best). Set to null to show the animated "NP" orb instead.
-  avatar: "/avatar.png" as string | null,
+  avatar: "/avatar-800.webp" as string | null,
   // Web3Forms access key for the contact form (get one free at https://web3forms.com).
   // It's safe to be public. Leave empty to fall back to opening the visitor's email app.
   web3formsKey: "699ff129-4898-41cf-88da-ea2f2ffb525c",
@@ -270,15 +270,15 @@ export const work = {
   intro:
     "Live websites I've built and maintained for clients in trade, logistics, real estate, travel and consulting. Hover a project to visit it.",
   projects: [
-    { title: "Ekaa Marine", domain: "ekaamarine.com", Icon: FaShip, colors: ["#0ea5e9", "#1e3a8a"], image: "/projects/ekaamarine.jpg" },
-    { title: "Commix", domain: "itscommix.com", Icon: FaLeaf, colors: ["#16a34a", "#14532d"], image: "/projects/itscommix.jpg" },
-    { title: "Sora Shipping", domain: "soraship.com", Icon: FaShip, colors: ["#1d4ed8", "#172554"], image: "/projects/soraship.jpg" },
-    { title: "Ways2Wander", domain: "ways2wander.com", Icon: FaPassport, colors: ["#e11d48", "#7c2d12"], image: "/projects/ways2wander.jpg" },
-    { title: "Sharda Sales", domain: "sharda-sales.com", Icon: FaShip, colors: ["#f59e0b", "#78350f"], image: "/projects/sharda-sales.jpg" },
-    { title: "Srijan Enterprises", domain: "srijanenterprises.in", Icon: FaBoxesStacked, colors: ["#2563eb", "#0f172a"], image: "/projects/srijanenterprises.jpg" },
-    { title: "Realtevo", domain: "realtevo.in", Icon: FaChartLine, colors: ["#a16207", "#1c1917"], image: "/projects/realtevo.jpg" },
-    { title: "AK Enterprises", domain: "ak-enterprise.in", Icon: FaTruckFast, colors: ["#ca8a04", "#1c1917"], image: "/projects/ak-enterprise.jpg" },
-    { title: "Shivalik Tradelink", domain: "shivaliktradelink.in", Icon: FaBoxesStacked, colors: ["#0284c7", "#082f49"], image: "/projects/shivaliktradelink.jpg" },
+    { title: "Ekaa Marine", domain: "ekaamarine.com", Icon: FaShip, colors: ["#0ea5e9", "#1e3a8a"], image: "/projects/ekaamarine.webp" },
+    { title: "Commix", domain: "itscommix.com", Icon: FaLeaf, colors: ["#16a34a", "#14532d"], image: "/projects/itscommix.webp" },
+    { title: "Sora Shipping", domain: "soraship.com", Icon: FaShip, colors: ["#1d4ed8", "#172554"], image: "/projects/soraship.webp" },
+    { title: "Ways2Wander", domain: "ways2wander.com", Icon: FaPassport, colors: ["#e11d48", "#7c2d12"], image: "/projects/ways2wander.webp" },
+    { title: "Sharda Sales", domain: "sharda-sales.com", Icon: FaShip, colors: ["#f59e0b", "#78350f"], image: "/projects/sharda-sales.webp" },
+    { title: "Srijan Enterprises", domain: "srijanenterprises.in", Icon: FaBoxesStacked, colors: ["#2563eb", "#0f172a"], image: "/projects/srijanenterprises.webp" },
+    { title: "Realtevo", domain: "realtevo.in", Icon: FaChartLine, colors: ["#a16207", "#1c1917"], image: "/projects/realtevo.webp" },
+    { title: "AK Enterprises", domain: "ak-enterprise.in", Icon: FaTruckFast, colors: ["#ca8a04", "#1c1917"], image: "/projects/ak-enterprise.webp" },
+    { title: "Shivalik Tradelink", domain: "shivaliktradelink.in", Icon: FaBoxesStacked, colors: ["#0284c7", "#082f49"], image: "/projects/shivaliktradelink.webp" },
   ] as Project[],
 };
 

@@ -11,7 +11,8 @@ import "./globals.css";
 const sora = Sora({
   subsets: ["latin"],
   variable: "--font-sora-family",
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
+  // No `weight` list: Sora is a variable font, so one file covers every weight (instead of 8 files).
+  display: "swap",
 });
 
 export const metadata: Metadata = {

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { FaCss3Alt, FaHtml5, FaJs, FaPhp, FaReact, FaWordpress } from "react-icons/fa6";
 
 import { site } from "@/lib/data";
@@ -8,14 +7,18 @@ const orbitIcons = [FaWordpress, FaPhp, FaHtml5, FaCss3Alt, FaJs, FaReact];
 // Shows your photo when `site.avatar` is set, otherwise an animated orb with your initials.
 const Avatar = () => {
   if (site.avatar) {
+    const src = `${process.env.NEXT_PUBLIC_BASE_PATH}${site.avatar}`;
+    // Plain <img> with a srcset: phones get the 480px WebP (~30 KB), desktops the 800px one.
     return (
-      <Image
-        src={`${process.env.NEXT_PUBLIC_BASE_PATH}${site.avatar}`}
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={src}
+        srcSet={`${src.replace("-800.", "-480.")} 480w, ${src} 800w`}
+        sizes="(min-width: 1280px) 610px, (min-width: 640px) 345px, 260px"
         alt={site.name}
         width={1000}
         height={1116}
-        sizes="(min-width: 1200px) 610px, 90vw"
-        priority
+        fetchPriority="high"
         className="translate-z-0 w-full h-full object-contain object-bottom"
       />
     );
