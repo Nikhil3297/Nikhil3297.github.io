@@ -1,7 +1,8 @@
 "use client";
 
+import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { BsArrowRight } from "react-icons/bs";
 
 import { site } from "@/lib/data";
@@ -25,6 +26,11 @@ const errorText: Record<keyof Fields, string> = {
   message: "",
 };
 
+// Public hCaptcha site key that Web3Forms provides for free plans.
+// "hCaptcha" must also be selected as the spam protection in the Web3Forms form settings,
+// otherwise a bot can skip this check by calling the API directly.
+const HCAPTCHA_SITE_KEY = "50b2fe65-b00b-4b9e-ad62-3ba471098be2";
+
 type Status = "idle" | "sending" | "sent" | "error";
 
 // Sends through Web3Forms (https://web3forms.com), which emails the message to you.
@@ -33,6 +39,12 @@ const ContactForm = () => {
   const [form, setForm] = useState<Fields>(EMPTY);
   const [submitted, setSubmitted] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
+  // The captcha script loads only once the visitor starts using the form, to keep page load fast.
+  const [captchaActive, setCaptchaActive] = useState(false);
+  const [captchaReady, setCaptchaReady] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaFailed, setCaptchaFailed] = useState(false);
+  const captchaRef = useRef<HCaptcha>(null);
 
   const errors = Object.fromEntries(
     (Object.keys(validators) as (keyof Fields)[]).map((key) => [key, submitted && !validators[key](form[key])]),
@@ -47,6 +59,7 @@ const ContactForm = () => {
     e.preventDefault();
     if (status === "sending") return;
     setSubmitted(true);
+    setCaptchaActive(true);
 
     const isValid = (Object.keys(validators) as (keyof Fields)[]).every((key) => validators[key](form[key]));
     if (!isValid) return;
@@ -56,6 +69,8 @@ const ContactForm = () => {
       window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(form.subject.trim())}&body=${encodeURIComponent(body)}`;
       return;
     }
+
+    if (!captchaToken) return;
 
     setStatus("sending");
     try {
@@ -70,6 +85,7 @@ const ContactForm = () => {
           email: form.email.trim(),
           replyto: form.email.trim(),
           message: form.message.trim() || "(no message)",
+          "h-captcha-response": captchaToken,
         }),
       });
       const data = await res.json();
@@ -79,6 +95,10 @@ const ContactForm = () => {
       setSubmitted(false);
     } catch {
       setStatus("error");
+    } finally {
+      // Each token works once, so the next message needs a new one.
+      setCaptchaToken("");
+      captchaRef.current?.resetCaptcha();
     }
   };
 
@@ -103,6 +123,7 @@ const ContactForm = () => {
       {...reveal}
       className="flex-1 flex flex-col gap-6 w-full mx-auto"
       onSubmit={handleSubmit}
+      onFocus={() => setCaptchaActive(true)}
       autoComplete="off"
       noValidate
     >
@@ -124,6 +145,41 @@ const ContactForm = () => {
         <textarea placeholder="Message..." className="textarea" rows={4} maxLength={1000} {...fieldProps("message")} />
         {fieldError("message")}
       </div>
+
+      {site.web3formsKey && captchaActive && (
+        <div className="flex flex-col items-center sm:items-start">
+          <HCaptcha
+            ref={captchaRef}
+            sitekey={HCAPTCHA_SITE_KEY}
+            reCaptchaCompat={false}
+            onReady={() => setCaptchaReady(true)}
+            onVerify={(token) => {
+              setCaptchaToken(token);
+              setCaptchaFailed(false);
+            }}
+            onExpire={() => setCaptchaToken("")}
+            onError={() => {
+              setCaptchaToken("");
+              setCaptchaFailed(true);
+            }}
+          />
+          {captchaFailed ? (
+            <p className="mt-1 text-left text-sm text-red-600" role="alert">
+              The captcha could not load. Please email me at {site.email}.
+            </p>
+          ) : !captchaReady ? (
+            <p className="text-sm">Loading captcha…</p>
+          ) : (
+            submitted &&
+            !captchaToken &&
+            status !== "sending" && (
+              <p className="mt-1 text-left text-sm text-red-600" role="alert">
+                Please complete the captcha.
+              </p>
+            )
+          )}
+        </div>
+      )}
 
       <div className="flex flex-col sm:flex-row items-center gap-4">
         <button
@@ -149,6 +205,20 @@ const ContactForm = () => {
           {status === "error" && `Sorry, something went wrong. Please email me at ${site.email}.`}
         </p>
       </div>
+
+      {site.web3formsKey && (
+        <p className="text-xs text-center sm:text-left">
+          Your details are sent to me by email through{" "}
+          <a href="https://web3forms.com/privacy" target="_blank" rel="noreferrer noopener" className="underline">
+            Web3Forms
+          </a>{" "}
+          and used only to reply to you. Spam protection is by{" "}
+          <a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noreferrer noopener" className="underline">
+            hCaptcha
+          </a>
+          .
+        </p>
+      )}
     </motion.form>
   );
 };
