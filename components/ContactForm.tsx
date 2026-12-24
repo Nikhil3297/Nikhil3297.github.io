@@ -3,18 +3,46 @@
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { motion } from "framer-motion";
 import { useRef, useState } from "react";
-import { BsArrowRight } from "react-icons/bs";
+import { BsArrowRight, BsChevronDown } from "react-icons/bs";
 
 import { site } from "@/lib/data";
 import { fadeIn, reveal } from "@/variants";
 
-type Fields = { name: string; email: string; subject: string; message: string };
+type Fields = { name: string; email: string; phone: string; subject: string; message: string };
 
-const EMPTY: Fields = { name: "", email: "", subject: "", message: "" };
+const EMPTY: Fields = { name: "", email: "", phone: "", subject: "", message: "" };
+
+// Each country needs a flag in public/flags/<iso>.svg (from the country-flag-icons package, MIT).
+// Only countries whose mobile numbers have 10 digits after the code, to match the 10-digit rule below.
+const COUNTRIES = [
+  { iso: "IN", code: "+91", name: "India" },
+  { iso: "US", code: "+1", name: "United States" },
+  { iso: "CA", code: "+1", name: "Canada" },
+  { iso: "GB", code: "+44", name: "United Kingdom" },
+  { iso: "BD", code: "+880", name: "Bangladesh" },
+  { iso: "NP", code: "+977", name: "Nepal" },
+  { iso: "PH", code: "+63", name: "Philippines" },
+  { iso: "TR", code: "+90", name: "Turkey" },
+  { iso: "EG", code: "+20", name: "Egypt" },
+  { iso: "NG", code: "+234", name: "Nigeria" },
+  { iso: "MX", code: "+52", name: "Mexico" },
+];
+
+const PHONE_DIGITS = 10;
+
+// Keeps digits only, up to 10. A pasted number may include the country code or a leading 0, so drop those first.
+const cleanPhone = (value: string, code: string) => {
+  let digits = value.replace(/\D/g, "");
+  const prefix = code.slice(1);
+  if (digits.length === PHONE_DIGITS + prefix.length && digits.startsWith(prefix)) digits = digits.slice(prefix.length);
+  else if (digits.length === PHONE_DIGITS + 1 && digits.startsWith("0")) digits = digits.slice(1);
+  return digits.slice(0, PHONE_DIGITS);
+};
 
 const validators: Record<keyof Fields, (value: string) => boolean> = {
   name: (v) => v.trim().length >= 2,
   email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
+  phone: (v) => !v || v.length === PHONE_DIGITS, // optional
   subject: (v) => v.trim().length >= 2,
   message: () => true, // no minimum length
 };
@@ -22,6 +50,7 @@ const validators: Record<keyof Fields, (value: string) => boolean> = {
 const errorText: Record<keyof Fields, string> = {
   name: "Please enter your name.",
   email: "Please enter a valid e-mail.",
+  phone: `Please enter a ${PHONE_DIGITS}-digit phone number, or leave it empty.`,
   subject: "Please add a subject.",
   message: "",
 };
@@ -37,6 +66,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 // Until `site.web3formsKey` is set, it falls back to opening the visitor's email app.
 const ContactForm = () => {
   const [form, setForm] = useState<Fields>(EMPTY);
+  const [country, setCountry] = useState(COUNTRIES[0]);
   const [submitted, setSubmitted] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   // The captcha script loads only once the visitor starts using the form, to keep page load fast.
@@ -55,6 +85,8 @@ const ContactForm = () => {
     if (status !== "sending") setStatus("idle");
   };
 
+  const fullPhone = form.phone && `${country.code} ${form.phone}`;
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status === "sending") return;
@@ -65,7 +97,8 @@ const ContactForm = () => {
     if (!isValid) return;
 
     if (!site.web3formsKey) {
-      const body = `${form.message.trim()}\n\n— ${form.name.trim()} (${form.email.trim()})`;
+      const sender = [form.email.trim(), fullPhone].filter(Boolean).join(", ");
+      const body = `${form.message.trim()}\n\n— ${form.name.trim()} (${sender})`;
       window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(form.subject.trim())}&body=${encodeURIComponent(body)}`;
       return;
     }
@@ -84,6 +117,7 @@ const ContactForm = () => {
           name: form.name.trim(),
           email: form.email.trim(),
           replyto: form.email.trim(),
+          phone: fullPhone || "(not given)",
           message: form.message.trim() || "(no message)",
           "h-captcha-response": captchaToken,
         }),
@@ -137,9 +171,52 @@ const ContactForm = () => {
           {fieldError("email")}
         </div>
       </div>
-      <div>
-        <input type="text" placeholder="Subject" className="input" maxLength={150} {...fieldProps("subject")} />
-        {fieldError("subject")}
+      <div className="flex flex-col sm:flex-row gap-6 w-full">
+        <div className="flex-1 min-w-0">
+          <div className="flex gap-2">
+            {/* A native select can't show images, so it sits invisibly on top of the flag and code. */}
+            <div className="input relative w-28! shrink-0 pl-3! pr-3 flex items-center gap-2 focus-within:ring-2 focus-within:ring-accent focus-within:border-accent">
+              <img
+                src={`${process.env.NEXT_PUBLIC_BASE_PATH}/flags/${country.iso.toLowerCase()}.svg`}
+                alt=""
+                width={24}
+                height={16}
+                className="shrink-0 rounded-xs ring-1 ring-line"
+              />
+              <span aria-hidden>{country.code}</span>
+              <BsChevronDown className="ml-auto shrink-0 text-xs" aria-hidden />
+              <select
+                aria-label="Country code"
+                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                value={country.iso}
+                onChange={(e) => setCountry(COUNTRIES.find(({ iso }) => iso === e.target.value) ?? COUNTRIES[0])}
+              >
+                {COUNTRIES.map(({ iso, code, name }) => (
+                  <option key={iso} value={iso}>
+                    {name} ({code})
+                  </option>
+                ))}
+              </select>
+            </div>
+            <input
+              type="tel"
+              inputMode="numeric"
+              placeholder="Phone (optional)"
+              className="input min-w-0 pl-4!"
+              {...fieldProps("phone")}
+              onChange={(e) => {
+                const phone = cleanPhone(e.target.value, country.code);
+                setForm((prev) => ({ ...prev, phone }));
+                if (status !== "sending") setStatus("idle");
+              }}
+            />
+          </div>
+          {fieldError("phone")}
+        </div>
+        <div className="flex-1 min-w-0">
+          <input type="text" placeholder="Subject" className="input" maxLength={150} {...fieldProps("subject")} />
+          {fieldError("subject")}
+        </div>
       </div>
       <div>
         <textarea placeholder="Message..." className="textarea" rows={4} maxLength={1000} {...fieldProps("message")} />
