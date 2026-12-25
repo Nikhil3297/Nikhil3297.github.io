@@ -282,20 +282,6 @@ const ContactForm = () => {
           {status === "error" && `Sorry, something went wrong. Please email me at ${site.email}.`}
         </p>
       </div>
-
-      {site.web3formsKey && (
-        <p className="text-xs text-center sm:text-left">
-          Your details are sent to me by email through{" "}
-          <a href="https://web3forms.com/privacy" target="_blank" rel="noreferrer noopener" className="underline">
-            Web3Forms
-          </a>{" "}
-          and used only to reply to you. Spam protection is by{" "}
-          <a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noreferrer noopener" className="underline">
-            hCaptcha
-          </a>
-          .
-        </p>
-      )}
     </motion.form>
   );
 };
