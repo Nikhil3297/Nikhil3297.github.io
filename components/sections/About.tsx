@@ -28,9 +28,20 @@ const SkillGroup = ({ title, skills, chips }: AboutItem) => (
   </div>
 );
 
-const TimelineItem = ({ title, stage }: AboutItem) => (
+const TimelineItem = ({ title, stage, href }: AboutItem) => (
   <div className="flex flex-col md:flex-row max-w-max gap-x-2 gap-y-1 items-center text-center md:text-left text-muted">
-    <div>{title}</div>
+    {href ? (
+      <a
+        href={href}
+        target="_blank"
+        rel="noreferrer noopener"
+        className="underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-dark transition-colors"
+      >
+        {title}
+      </a>
+    ) : (
+      <div>{title}</div>
+    )}
     {stage && (
       <>
         <div className="hidden md:flex">-</div>

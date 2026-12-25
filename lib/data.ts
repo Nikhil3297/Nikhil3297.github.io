@@ -100,7 +100,7 @@ export const home = {
 /* ------------------------------------------------------------------ */
 
 export type Skill = { name: string; Icon: IconType };
-export type AboutItem = { title: string; stage?: string; skills?: Skill[]; chips?: string[] };
+export type AboutItem = { title: string; stage?: string; href?: string; skills?: Skill[]; chips?: string[] };
 export type AboutTab = { title: string; items: AboutItem[] };
 
 export const about = {
@@ -207,6 +207,16 @@ export const about = {
     {
       title: "credentials",
       items: [
+        {
+          title: "Claude 101 - Anthropic (Claude Academy)",
+          stage: "2026",
+          href: "https://academy.claude.com/verify/f9d73a61aa9bf6f7a49ecb09b66e3335",
+        },
+        {
+          title: "AI Fluency: Framework and foundations - Anthropic (Claude Academy)",
+          stage: "2026",
+          href: "https://academy.claude.com/verify/8606bb2fdd137edb31cd27a16e615644",
+        },
         { title: "Full-Stack Web Development - Great Learning (Online Course)", stage: "2024" },
         { title: "Languages - Marathi, English, Hindi" },
       ],
