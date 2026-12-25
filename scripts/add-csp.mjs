@@ -10,7 +10,10 @@ const OUT = "out";
 const HCAPTCHA = "https://hcaptcha.com https://*.hcaptcha.com";
 const CHARSET = /<meta charSet="utf-8"\s*\/?>/i;
 
-const pages = readdirSync(OUT, { recursive: true }).filter((file) => file.endsWith(".html"));
+// Google's site verification file must stay exactly as it is.
+const pages = readdirSync(OUT, { recursive: true }).filter(
+  (file) => file.endsWith(".html") && !/^google[0-9a-f]+\.html$/.test(file),
+);
 if (pages.length === 0) throw new Error(`No HTML pages found in ${OUT}/`);
 
 for (const page of pages) {
