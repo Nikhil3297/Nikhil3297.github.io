@@ -74,14 +74,25 @@ export const socials: Social[] = [
   { name: "GitHub", href: "https://github.com/Nikhil3297", Icon: FaGithub },
 ].filter((social) => social.href);
 
+// Search results and link previews (WhatsApp, LinkedIn...).
+export const seo = {
+  url: "https://nikhil3297.github.io",
+  title: "Nikhil Patil | WordPress Developer in Navi Mumbai",
+  description:
+    "WordPress, WooCommerce and Shopify developer in Navi Mumbai with 4+ years of experience and 50+ client projects. Get a fast, easy-to-manage website.",
+  // 1200x630 file in /public
+  image: "/og-image.jpg",
+};
+
 /* ------------------------------------------------------------------ */
 /* Home                                                               */
 /* ------------------------------------------------------------------ */
 
 export const home = {
+  eyebrow: "WordPress Developer in Navi Mumbai",
   title: { lead: "Transforming Ideas", mid: "Into", accent: "Digital Reality" },
   intro:
-    "I'm Nikhil, a Web Developer from Navi Mumbai with 4+ years of experience building and customizing WordPress, WooCommerce and Shopify websites, with 50+ client projects delivered across e-commerce, travel, shipping, real estate and consulting. Improved website speed from 40 to 95+ on PageSpeed.",
+    "I'm Nikhil, a WordPress developer from Navi Mumbai with 4+ years of experience building and customizing WordPress, WooCommerce and Shopify websites, with 50+ client projects delivered across e-commerce, travel, shipping, real estate and consulting. Improved website speed from 40 to 95+ on PageSpeed.",
 };
 
 /* ------------------------------------------------------------------ */

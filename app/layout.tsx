@@ -4,7 +4,7 @@ import { Sora } from "next/font/google";
 import Header from "@/components/Header";
 import Nav from "@/components/Nav";
 import TopLeftGlow from "@/components/TopLeftGlow";
-import { site } from "@/lib/data";
+import { seo, site } from "@/lib/data";
 
 import "./globals.css";
 
@@ -16,10 +16,21 @@ const sora = Sora({
 });
 
 export const metadata: Metadata = {
-  title: `${site.name} | ${site.role} Portfolio`,
-  description: `${site.fullName} is a ${site.role.toLowerCase()} with 4.5+ years of experience building WordPress, WooCommerce and custom websites.`,
+  metadataBase: new URL(seo.url),
+  title: seo.title,
+  description: seo.description,
   keywords: ["Nikhil Patil", "web developer", "wordpress developer", "woocommerce", "elementor", "php", "navi mumbai"],
   authors: [{ name: site.fullName }],
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: site.name,
+    title: seo.title,
+    description: seo.description,
+    locale: "en_IN",
+    images: [{ url: seo.image, width: 1200, height: 630, alt: seo.title }],
+  },
+  twitter: { card: "summary_large_image", title: seo.title, description: seo.description, images: [seo.image] },
 };
 
 export const viewport: Viewport = {

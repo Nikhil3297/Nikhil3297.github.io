@@ -17,6 +17,7 @@ const Hero = () => (
         </div>
 
         <h1 className="h1">
+          <span className="block mb-3 text-base sm:text-lg md:text-2xl leading-snug text-accent-dark">{home.eyebrow}</span>{" "}
           {home.title.lead} <br /> {home.title.mid} <span className="highlight">{home.title.accent}</span>
         </h1>
 

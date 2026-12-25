@@ -24,6 +24,7 @@ All content lives in **`lib/data.ts`** (taken from the resume): contact details,
 - **Project screenshots:** live screenshots are in `public/projects/`. Add `image: "/projects/<file>.webp"` to a project to use one; without it a gradient thumbnail is generated from `colors` and the icon.
 - **Contact form:** sends messages to your inbox through [Web3Forms](https://web3forms.com), using the public `web3formsKey` in `lib/data.ts`. hCaptcha blocks bots, but only if it is also selected as the spam protection in the Web3Forms form settings. If the key is empty, the form opens the visitor's email app instead.
 - **New outside services:** the site has a Content Security Policy, added to the built pages by `scripts/add-csp.mjs`. To use a new outside script, font, image host or API, allow its address there or the browser will block it.
+- **SEO:** the search title, description and share image are in `seo` in `lib/data.ts`. The structured data is in `app/page.tsx`, and the sitemap and robots files are made at build time from `app/sitemap.ts` and `app/robots.ts`. If the web address changes, update `seo.url`.
 - **Colours:** the yellow highlight, text and background tones are in `app/globals.css` under `@theme`. Wrap any word in `<span className="highlight">` to give it the yellow marker effect.
 - **Favicon:** `app/icon.svg`.
 
