@@ -33,7 +33,7 @@ const structuredData = {
       name: site.name,
       url: `${seo.url}/`,
       image: `${seo.url}/avatar-800.webp`,
-      jobTitle: "WordPress Developer",
+      jobTitle: "Web Developer",
       description: seo.description,
       address: {
         "@type": "PostalAddress",

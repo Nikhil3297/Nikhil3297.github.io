@@ -77,7 +77,7 @@ export const socials: Social[] = [
 // Search results and link previews (WhatsApp, LinkedIn...).
 export const seo = {
   url: "https://nikhil3297.github.io",
-  title: "Nikhil Patil | WordPress Developer in Navi Mumbai",
+  title: "Nikhil Patil | Web Developer – WordPress & Shopify",
   description:
     "WordPress, WooCommerce and Shopify developer in Navi Mumbai with 4+ years of experience and 50+ client projects. Get a fast, easy-to-manage website.",
   // 1200x630 file in /public
