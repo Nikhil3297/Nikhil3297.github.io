@@ -89,10 +89,10 @@ export const seo = {
 /* ------------------------------------------------------------------ */
 
 export const home = {
-  eyebrow: "WordPress Developer in Navi Mumbai",
+  eyebrow: "Web Developer in Navi Mumbai",
   title: { lead: "Transforming Ideas", mid: "Into", accent: "Digital Reality" },
   intro:
-    "I'm Nikhil, a WordPress developer from Navi Mumbai with 4+ years of experience building and customizing WordPress, WooCommerce and Shopify websites, with 50+ client projects delivered across e-commerce, travel, shipping, real estate and consulting. Improved website speed from 40 to 95+ on PageSpeed.",
+    "I'm Nikhil, a web developer from Navi Mumbai with 4+ years of experience building and customizing WordPress, WooCommerce and Shopify websites, with 50+ client projects delivered across e-commerce, travel, shipping, real estate and consulting. Improved website speed from 40 to 95+ on PageSpeed.",
 };
 
 /* ------------------------------------------------------------------ */
